@@ -5,7 +5,6 @@ pip install pytest
 python score.py                  # reads leads.csv, writes scored.json, prints top 5
 python fetch_titles.py           # 10 built-in URLs (one dead domain, one 404, one slow); or pass your own
 python -m pytest -q              # 7 tests, offline
-python ui_server.py              # optional demo UI at http://localhost:8000
 ```
 
 Notes: `score.py` scores relative to today's date (`--today YYYY-MM-DD` pins it; `leads.csv` was generated around 2026-12-04, so use that for the same output). `fetch_titles.py` uses only the standard library.
