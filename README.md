@@ -4,7 +4,7 @@
 pip install pytest
 python score.py                  # reads leads.csv, writes scored.json, prints top 5
 python fetch_titles.py           # 10 built-in URLs (one dead domain, one 404, one slow); or pass your own
-python -m pytest -q              # 9 tests, offline
+python -m pytest -q              # 7 tests, offline
 python ui_server.py              # optional demo UI at http://localhost:8000
 ```
 
