@@ -15,10 +15,10 @@ import json
 import re
 import sys
 import time
-import urllib.error
-import urllib.request
-import threading
-from html import unescape
+import threading            # one thread per URL, so all pages download at the same time
+import urllib.error         # error types (HTTP errors, connection errors)
+import urllib.request       # the actual downloading (standard library, no pip install needed)
+from html import unescape   # turns "&amp;" into "&"
 
 # ---------------------------------------------------------------------------
 # Settings
@@ -78,9 +78,12 @@ def extract_title(body, header_charset=None):
 # ---------------------------------------------------------------------------
 def fetch_one(url, timeout):
     """Returns {"url", "title", "error", "ms"}. Exactly one of title/error is None (normally)."""
-    start = time.monotonic()
+    start = time.monotonic()              # remember when we began, to report "ms" at the end
+    # TIMEOUT LAYER 1 (inside this function): socket timeout + this deadline stop slow
+    # connections and slow trickling data. LAYER 2 is in fetch_titles() and also stops
+    # slow DNS lookups, so the limit is strict.
     deadline = start + timeout            # overall time budget for this URL
-    title = error = None
+    title = error = None                  # both start empty; we fill in one of them below
     try:
         req = urllib.request.Request(url, headers={"User-Agent": "fetch-titles/1.0"})
         with urllib.request.urlopen(req, timeout=timeout) as resp:   # timeout covers connecting and each wait for data
@@ -120,7 +123,7 @@ def fetch_titles(urls, timeout=5.0):
     seconds in total (connecting, DNS lookup and reading). If a URL is still not
     finished when the time is up, it is recorded as a timeout error and we move
     on, so one stuck URL can never hold up the rest."""
-    results = [None] * len(urls)
+    results = [None] * len(urls)                   # one slot per URL, so the output keeps the input order
 
     def work(i, url):
         results[i] = fetch_one(url, timeout)      # each thread fills its own slot
@@ -129,7 +132,7 @@ def fetch_titles(urls, timeout=5.0):
     threads = [threading.Thread(target=work, args=(i, u), daemon=True) for i, u in enumerate(urls)]
     deadline = time.monotonic() + timeout          # one shared deadline (all threads start together)
     for t in threads:
-        t.start()
+        t.start()                                  # all downloads begin now, at the same time
     for t in threads:
         t.join(max(0.0, deadline - time.monotonic()))   # wait, but never past the deadline
 
