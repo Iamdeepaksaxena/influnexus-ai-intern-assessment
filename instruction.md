@@ -10,7 +10,7 @@ pip install -r requirements.txt
 
 `requirements.txt` only contains `pytest`, which is used by Task 1's tests. Nothing else is needed: `score.py` and `fetch_titles.py` use only Python's standard library.
 
-Run every command below from this project folder.
+Run every command below from this project folder. On Mac or Linux, type `python3` and `pip3` if `python` and `pip` are not found.
 
 ## Files at a glance
 
@@ -71,6 +71,8 @@ python fetch_titles.py https://www.python.org https://nope.invalid   # your own 
 ```
 
 Output is a JSON list. Each item is `{"url", "title", "error", "ms"}`. `title` is `null` when something went wrong, and `error` is `null` when it worked. All URLs run at the same time, each with a hard time limit, and one failure never stops the others. It needs an internet connection.
+
+Expected result with the built-in list: 7 URLs return a title, and 3 return an error on purpose: a domain that does not exist, a page that gives HTTP 404, and a page that takes 10 seconds (it times out after 5). The whole run takes about 5 seconds, set by the slow URL.
 
 Results can vary by machine and network. For example, a site may fail with a certificate error on a computer with outdated certificates. That is recorded as that URL's `error`.
 

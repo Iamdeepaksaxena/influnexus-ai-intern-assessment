@@ -25,12 +25,12 @@ from html import unescape   # turns "&amp;" into "&"
 # ---------------------------------------------------------------------------
 # The 10 URLs used when you don't pass your own. Includes the cases the task asks for.
 DEFAULT_URLS = [
-    "https://example.org",
+    "https://docs.python.org/3/",
     "https://www.wikipedia.org",
     "https://www.python.org",
     "https://github.com",
     "https://www.mozilla.org",
-    "https://httpbin.org/html",
+    "https://www.bbc.com",
     "https://news.ycombinator.com",
     "https://this-domain-does-not-exist-12345.example",   # does not exist -> DNS error
     "https://httpbin.org/status/404",                      # page not found -> HTTP error
