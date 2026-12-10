@@ -1,4 +1,4 @@
-"""Unit tests (pytest) for the scoring rule in score.py.  Run with:  python -m pytest -q
+"""Unit tests (pytest) for the scoring rule in score.py.  Run with:  python -m pytest test.py -q
 
 Every test uses a fixed "today" (TODAY below), so the results never change over time.
 """
