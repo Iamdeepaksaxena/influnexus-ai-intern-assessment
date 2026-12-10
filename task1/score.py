@@ -15,6 +15,7 @@ import csv
 import json
 import sys
 from datetime import date, datetime
+from pathlib import Path
 
 # ---------------------------------------------------------------------------
 # Settings: the lists from the task. Stored in lowercase so matching ignores case.
@@ -107,9 +108,11 @@ def load_and_score(path, today):
 # ---------------------------------------------------------------------------
 def main(argv=None):
     # Command-line options. All optional; the defaults work as-is.
+    # The default files are looked up next to this script, so it works from any folder.
+    here = Path(__file__).resolve().parent
     p = argparse.ArgumentParser()
-    p.add_argument("--input", default="leads.csv")
-    p.add_argument("--output", default="scored.json")
+    p.add_argument("--input", default=str(here / "leads.csv"))
+    p.add_argument("--output", default=str(here / "scored.json"))
     # "today" is used to calculate how old each signal is. Pass --today 2026-12-04
     # to get the same results as when the sample data was created.
     p.add_argument("--today", type=date.fromisoformat, default=date.today(),

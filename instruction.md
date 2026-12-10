@@ -10,7 +10,7 @@ pip install -r requirements.txt
 
 `requirements.txt` only contains `pytest`, which is used by Task 1's tests. Nothing else is needed: `score.py` and `fetch_titles.py` use only Python's standard library.
 
-Each task has its own folder. For each task, first go into that task's folder (`cd task1`, `cd task2`), then run the commands. `requirements.txt` stays in the main folder, so run the install command from there. On Mac or Linux, type `python3` and `pip3` if `python` and `pip` are not found.
+Each task has its own folder. The commands below start with `cd task1` or `cd task2`, but they also work from the main folder if you add the folder name, for example `python task1/score.py`. On Mac or Linux, type `python3` and `pip3` if `python` and `pip` are not found.
 
 ## Files at a glance
 
@@ -20,7 +20,7 @@ Each task has its own folder. For each task, first go into that task's folder (`
 | 1 | `task1/score.py` | Reads the CSV, drops bad rows, scores the rest, writes `scored.json`, prints the top 5 |
 | 1 | `task1/scored.json` | Output of `score.py` (highest score first). Created again each time you run the script |
 | 1 | `task1/test.py` | pytest unit tests for the scoring rule |
-| 1 | `task1/pytest.ini` | One setting so that `python -m pytest` finds `test.py` |
+| 1 | `pytest.ini` (main folder) | Settings so that `python -m pytest` finds `task1/test.py` |
 | 2 | `task2/fetch_titles.py` | Fetches the `<title>` of 10 URLs at the same time and prints a JSON list |
 | 3 | `task3/README.md` | Written design (under 400 words): flow diagram, prompt, accuracy checks, unsure cases, cost, failure risk |
 
@@ -49,13 +49,13 @@ python score.py --input leads.csv --output scored.json
 
 The recency bonus depends on today's date, so scores change as time passes. Use `--today 2026-12-04` for the original results.
 
-Run the tests (still inside `task1`):
+Run the tests (from the main folder or from `task1`):
 
 ```
 python -m pytest
 ```
 
-You should see `5 passed`. The tests use a fixed date, so they never change over time. The test file is `test.py`, and `pytest.ini` tells pytest to look for it.
+You should see `5 passed`. The tests use a fixed date, so they never change over time. The test file is `test.py`, and the `pytest.ini` in the main folder tells pytest to look for it.
 
 ## Task 2: Fetch page titles (folder `task2`)
 
