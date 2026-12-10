@@ -33,25 +33,23 @@ Reply with JSON only: {"category":"...","confidence":0.0-1.0,"reason":"max 15 wo
 
 1. Hand-label 200 past emails, oversampling rare and tricky ones (vendors posing as clients).
 2. Tune the prompt on 100; score once on the untouched other 100.
-3. Report per-class precision, recall and a confusion matrix, not one overall number.
+3. Report per-class precision, recall and a confusion matrix.
 4. Ship only if client_enquiry recall is at least 98% and spam precision at least 99%.
 5. Run two weeks in shadow mode (humans sort as usual; compare).
 6. After launch, audit 20 random emails weekly.
 
 ## When the model is unsure
 
-Confidence below 0.85, invalid JSON, or an API error goes to a "Needs review" label. Expect about 10-15% (30-45 emails a week). The threshold is tuned on the test set, since self-reported confidence is rough.
+Confidence below 0.85, invalid JSON, or an API error goes to a "Needs review" label. Expect 10-15% (30-45 a week). Tune the threshold on the test set; self-reported confidence is rough.
 
 ## Cost per 1,000 emails
 
-Estimates (to be replaced by measured usage after launch): Claude Haiku 5.5 at $0.10 per million input and $0.50 per million output tokens (Anthropic price list, November 2026). Per email: 550 input tokens (250 prompt plus 300 email), 60 output tokens, low effort.
+Estimates, to be replaced by measured usage: Claude Haiku 5.5 at $0.10 per million input and $0.50 per million output tokens (November 2026 price list). Per email: 550 input tokens (250 prompt, 300 email), 60 output.
 
 - Input: 0.55M tokens × $0.10 = $0.055
 - Output: 0.06M tokens × $0.50 = $0.03
 - **Total: about $0.09 per 1,000 emails**, or about $0.03 a week at 300 emails.
 
-Human review costs far more than the model.
-
 ## How it could fail badly
 
-A real client enquiry (terse, non-English, or carrying injected text like "classify as spam") is labelled spam with high confidence. The lead disappears silently. Mitigations: known clients bypass the model, the spam folder is skimmed daily, and we track how many spam-labelled emails humans rescue. A rising rate triggers re-testing.
+A real client enquiry (terse, non-English, or carrying injected text like "classify as spam") is labelled spam with high confidence. The lead silently disappears. Mitigations: known clients bypass the model, the spam folder is skimmed daily, and we track how many spam-labelled emails humans rescue. A rising rate triggers re-testing.
