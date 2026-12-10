@@ -2,12 +2,12 @@
 
 HOW THE PROGRAM FLOWS (top to bottom):
     main()
-      -> fetch_titles()      runs fetch_one() for every URL at the same time (threads)
+      -> fetch_titles()      runs fetch_one() for every URL at the same time (threads), hard time limit
            -> fetch_one()    downloads ONE page, never crashes, always returns a result
                 -> extract_title()   finds the text inside <title>...</title>
       -> prints the results as a JSON list
 
-Usage: python fetch_titles.py [--timeout 5] [--workers 10] [urls...]
+Usage: python fetch_titles.py [--timeout 5] [urls...]
 Output: JSON list of {url, title | null, error | null, ms}, in the same order as the input.
 """
 import argparse
@@ -17,7 +17,7 @@ import sys
 import time
 import urllib.error
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
+import threading
 from html import unescape
 
 # ---------------------------------------------------------------------------
@@ -113,13 +113,31 @@ def fetch_one(url, timeout):
 
 
 # ---------------------------------------------------------------------------
-# Step C: run fetch_one() for all URLs at the same time
+# Step C: run fetch_one() for all URLs at the same time, with a HARD time limit
 # ---------------------------------------------------------------------------
-def fetch_titles(urls, timeout=5.0, workers=10):
-    """Concurrent version. `workers` = how many URLs are fetched at once."""
-    with ThreadPoolExecutor(max_workers=max(1, min(workers, len(urls) or 1))) as pool:
-        # pool.map keeps the results in the same order as the input URLs.
-        return list(pool.map(lambda u: fetch_one(u, timeout), urls))
+def fetch_titles(urls, timeout=5.0):
+    """Starts one thread per URL, all at once. Every URL gets at most `timeout`
+    seconds in total (connecting, DNS lookup and reading). If a URL is still not
+    finished when the time is up, it is recorded as a timeout error and we move
+    on, so one stuck URL can never hold up the rest."""
+    results = [None] * len(urls)
+
+    def work(i, url):
+        results[i] = fetch_one(url, timeout)      # each thread fills its own slot
+
+    # daemon=True: a stuck thread can never keep the program from exiting.
+    threads = [threading.Thread(target=work, args=(i, u), daemon=True) for i, u in enumerate(urls)]
+    deadline = time.monotonic() + timeout          # one shared deadline (all threads start together)
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(max(0.0, deadline - time.monotonic()))   # wait, but never past the deadline
+
+    for i, url in enumerate(urls):
+        if results[i] is None:                     # thread didn't finish in time -> record a timeout
+            results[i] = {"url": url, "title": None,
+                          "error": f"timeout after {timeout}s", "ms": round(timeout * 1000)}
+    return results
 
 
 # ---------------------------------------------------------------------------
@@ -129,10 +147,9 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("urls", nargs="*", default=DEFAULT_URLS)   # optional: your own URLs
     p.add_argument("--timeout", type=float, default=5.0, help="seconds per URL (default 5)")
-    p.add_argument("--workers", type=int, default=10)
     args = p.parse_args(argv)
     # Print the final result as a JSON list.
-    print(json.dumps(fetch_titles(args.urls, args.timeout, args.workers), indent=2, ensure_ascii=False))
+    print(json.dumps(fetch_titles(args.urls, args.timeout), indent=2, ensure_ascii=False))
     return 0
 
 
