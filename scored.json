@@ -1,0 +1,170 @@
+[
+  {
+    "company": "Careem",
+    "country": "UAE",
+    "industry": "  Fintech ",
+    "signal_date": "2026-12-02",
+    "website": "https://careem.com",
+    "score": 100
+  },
+  {
+    "company": "Emaar Properties",
+    "country": "UAE",
+    "industry": "real_estate",
+    "signal_date": "2026-11-29",
+    "website": "https://emaar.com",
+    "score": 100
+  },
+  {
+    "company": "Lucid Motors",
+    "country": "Saudi Arabia",
+    "industry": "automotive",
+    "signal_date": "2026-11-22",
+    "website": "https://lucidmotors.com",
+    "score": 100
+  },
+  {
+    "company": "Monzo",
+    "country": "UK",
+    "industry": "fintech",
+    "signal_date": "2026-12-04",
+    "website": "https://monzo.com",
+    "score": 100
+  },
+  {
+    "company": "Time Traveller Inc",
+    "country": "UAE",
+    "industry": "real_estate",
+    "signal_date": "2026-12-05",
+    "website": "https://example.org",
+    "score": 100
+  },
+  {
+    "company": "Aston Martin",
+    "country": "UK",
+    "industry": "luxury",
+    "signal_date": "2026-11-04",
+    "website": "https://astonmartin.com",
+    "score": 80
+  },
+  {
+    "company": "Bentley Motors",
+    "country": "UK",
+    "industry": "automotive",
+    "signal_date": "2026-09-15",
+    "website": "https://bentleymotors.com",
+    "score": 80
+  },
+  {
+    "company": "Ford",
+    "country": "USA",
+    "industry": "automotive",
+    "signal_date": "2026-10-05",
+    "website": "https://ford.com",
+    "score": 80
+  },
+  {
+    "company": "Neom",
+    "country": "Saudi Arabia",
+    "industry": "real_estate",
+    "signal_date": "2026-09-25",
+    "website": "https://neom.com",
+    "score": 80
+  },
+  {
+    "company": "Revolut",
+    "country": "UK",
+    "industry": "fintech",
+    "signal_date": "2026-11-09",
+    "website": "https://revolut.com",
+    "score": 80
+  },
+  {
+    "company": "Savills",
+    "country": "UK",
+    "industry": "real_estate",
+    "signal_date": "2026-11-03",
+    "website": "https://savills.com",
+    "score": 80
+  },
+  {
+    "company": "Stripe",
+    "country": "USA",
+    "industry": "fintech",
+    "signal_date": "2026-10-20",
+    "website": "https://stripe.com",
+    "score": 80
+  },
+  {
+    "company": "Louis Vuitton",
+    "country": "France",
+    "industry": "luxury",
+    "signal_date": "2026-11-14",
+    "website": "https://louisvuitton.com",
+    "score": 70
+  },
+  {
+    "company": "Nobu Hospitality",
+    "country": "USA",
+    "industry": "hospitality",
+    "signal_date": "2026-11-27",
+    "website": "https://noburestaurants.com",
+    "score": 70
+  },
+  {
+    "company": "Rolex",
+    "country": "Switzerland",
+    "industry": "luxury",
+    "signal_date": "2026-11-24",
+    "website": "https://rolex.com",
+    "score": 70
+  },
+  {
+    "company": "Damac",
+    "country": "UAE",
+    "industry": "real_estate",
+    "signal_date": "2026-05-18",
+    "website": "https://damacproperties.com",
+    "score": 60
+  },
+  {
+    "company": "Tabby",
+    "country": "Saudi Arabia",
+    "industry": "fintech",
+    "signal_date": "2026-09-05",
+    "website": "https://tabby.ai",
+    "score": 60
+  },
+  {
+    "company": "Shopify",
+    "country": "Canada",
+    "industry": "ecommerce",
+    "signal_date": "2026-11-19",
+    "website": "https://shopify.com",
+    "score": 40
+  },
+  {
+    "company": "Zalando",
+    "country": "Germany",
+    "industry": "retail",
+    "signal_date": "2026-12-01",
+    "website": "https://zalando.com",
+    "score": 40
+  },
+  {
+    "company": "Acme Plumbing",
+    "country": "USA",
+    "industry": "construction",
+    "signal_date": "2025-10-30",
+    "website": "https://acmeplumbing.example",
+    "score": 30
+  },
+  {
+    "company": "Rimac",
+    "country": "Croatia",
+    "industry": "automotive",
+    "signal_date": "2026-08-26",
+    "website": "https://rimac-automobili.com",
+    "score": 30
+  }
+]
