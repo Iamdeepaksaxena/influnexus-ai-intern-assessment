@@ -20,6 +20,7 @@ Run every command below from this project folder. On Mac or Linux, type `python3
 | 1 | `score.py` | Reads the CSV, drops bad rows, scores the rest, writes `scored.json`, prints the top 5 |
 | 1 | `scored.json` | Output of `score.py` (highest score first). Created again each time you run the script |
 | 1 | `test.py` | pytest unit tests for the scoring rule |
+| 1 | `pytest.ini` | One setting so that `python -m pytest` finds `test.py` |
 | 2 | `fetch_titles.py` | Fetches the `<title>` of 10 URLs at the same time and prints a JSON list |
 | 3 | `README.md` | Written design (under 400 words): flow diagram, prompt, accuracy checks, unsure cases, cost, failure risk |
 
@@ -50,10 +51,10 @@ The recency bonus depends on today's date, so scores change as time passes. Use 
 Run the tests:
 
 ```
-python -m pytest test.py -q
+python -m pytest
 ```
 
-You should see `5 passed`. The tests use a fixed date, so they never change over time. The file is named `test.py`, so give pytest the file name. Plain `pytest` with no file name will not find it.
+You should see `5 passed`. The tests use a fixed date, so they never change over time. The test file is `test.py`, and `pytest.ini` tells pytest to look for it.
 
 ## Task 2: Fetch page titles
 

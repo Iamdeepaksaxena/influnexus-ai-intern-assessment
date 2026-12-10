@@ -12,7 +12,7 @@ flowchart LR
     F --> G
 ```
 
-Nothing is auto-deleted. Spam goes to a folder.
+Nothing is deleted; spam goes to a folder.
 
 ## Prompt
 
@@ -44,11 +44,11 @@ Confidence below 0.85, invalid JSON, or an API error goes to a "Needs review" la
 
 ## Cost per 1,000 emails
 
-Assumptions: Claude Haiku 5.5 at $0.10 per million input and $0.50 per million output tokens (Anthropic price list, checked November 2026). Per email: 900 input tokens (600 prompt plus 300 email), 60 output tokens, low effort.
+Estimates (to be replaced by measured usage after launch): Claude Haiku 5.5 at $0.10 per million input and $0.50 per million output tokens (Anthropic price list, November 2026). Per email: 550 input tokens (250 prompt plus 300 email), 60 output tokens, low effort.
 
-- Input: 0.9M tokens × $0.10 = $0.09
+- Input: 0.55M tokens × $0.10 = $0.055
 - Output: 0.06M tokens × $0.50 = $0.03
-- **Total: about $0.12 per 1,000 emails**, or about $0.04 a week at 300 emails.
+- **Total: about $0.09 per 1,000 emails**, or about $0.03 a week at 300 emails.
 
 Human review costs far more than the model.
 
